@@ -1,0 +1,597 @@
+/* =============================================
+   General Reset
+============================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f7fb;
+    color: #333;
+}
+
+
+/* =============================================
+   Navigation
+============================================= */
+
+header {
+    background: #111827;
+    padding: 20px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #38bdf8;
+}
+
+#theme-toggle {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    background: #38bdf8;
+    color: white;
+    font-size: 15px;
+}
+
+
+/* =============================================
+   Hero Section
+============================================= */
+
+.hero {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 8%;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 600px;
+}
+
+.hero-text h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-text h1 span {
+    color: #0284c7;
+}
+
+.hero-text h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.hero-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+#typing {
+    color: #0284c7;
+}
+
+#typing::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    background: #0284c7;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0369a1;
+    transform: translateY(-3px);
+}
+
+.github-btn {
+    background: #111827;
+}
+
+.github-btn:hover {
+    background: #000;
+}
+
+.cv-btn {
+    background: #16a34a;
+}
+
+.cv-btn:hover {
+    background: #15803d;
+}
+
+.hero-image img {
+    width: 320px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 8px solid #0284c7;
+}
+
+
+/* =============================================
+   Sections (Shared)
+============================================= */
+
+section {
+    padding: 70px 8%;
+}
+
+.title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 40px;
+    color: #111827;
+}
+
+.content {
+    max-width: 800px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* =============================================
+   Skill Cards
+============================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.skill-category {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.skill-category:hover {
+    transform: translateY(-10px);
+}
+
+.skill-category h3 {
+    margin-bottom: 20px;
+    color: #0284c7;
+    text-align: center;
+}
+
+.skill-item {
+    margin-bottom: 18px;
+}
+
+.skill-item:last-child {
+    margin-bottom: 0;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    border-radius: 10px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+.skill-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    width: 0%;
+    transition: width 1s ease;
+}
+
+
+/* =============================================
+   Project Cards
+============================================= */
+
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.project-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+.project-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.project-card h3 {
+    padding: 15px;
+    color: #0284c7;
+}
+
+.project-card p {
+    padding: 0 15px 15px;
+    line-height: 1.6;
+}
+
+.project-buttons {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+}
+
+.project-buttons a {
+    text-decoration: none;
+    background: #0284c7;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+.project-buttons a:hover {
+    background: #0369a1;
+}
+
+
+/* =============================================
+   GitHub Statistics
+============================================= */
+
+.github-stats {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.github-stats img {
+    width: 500px;
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+
+.github-stats img:hover {
+    transform: translateY(-8px);
+}
+
+
+/* =============================================
+   Learning & Achievements
+============================================= */
+
+.achievement-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.achievement-card {
+    width: 300px;
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px);
+}
+
+
+/* =============================================
+   What I Do Section
+============================================= */
+
+.service-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.service-card {
+    width: 320px;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+}
+
+
+/* =============================================
+   Contact Form
+============================================= */
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    font-size: 16px;
+    background: white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form button {
+    padding: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #0284c7;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background: #0369a1;
+}
+
+
+/* =============================================
+   Back To Top Button
+============================================= */
+
+#topBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 22px;
+    background: #007bff;
+    color: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+    z-index: 1000;
+}
+
+#topBtn:hover {
+    transform: scale(1.1);
+}
+
+
+/* =============================================
+   Footer
+============================================= */
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #111;
+    color: white;
+}
+
+.footer-links {
+    margin: 20px 0;
+}
+
+.footer-links a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer-links a:hover {
+    color: #00bfff;
+}
+
+.footer-links a i {
+    font-size: 20px;
+    vertical-align: middle;
+}
+
+
+/* =============================================
+   Dark Mode
+============================================= */
+
+.dark-mode {
+    background: #0f172a;
+    color: white;
+}
+
+.dark-mode header {
+    background: #020617;
+}
+
+.dark-mode .title {
+    color: white;
+}
+
+.dark-mode .content {
+    color: #e5e7eb;
+}
+
+.dark-mode .skill-category {
+    background: #1e293b;
+    color: white;
+}
+
+.dark-mode .skill-category h3 {
+    color: #38bdf8;
+}
+
+.dark-mode .skill-bar {
+    background: #334155;
+}
+
+.dark-mode .achievement-card,
+.dark-mode .service-card {
+    background: #1e293b;
+    color: white;
+}
+
+.dark-mode .achievement-card h3,
+.dark-mode .service-card h3 {
+    color: #38bdf8;
+}
+
+.dark-mode footer {
+    background: #020617;
+}
+
+.dark-mode .contact-form input,
+.dark-mode .contact-form textarea {
+    background: #1e293b;
+    color: white;
+}
+
+.dark-mode .project-card {
+    background: #1e293b;
+    color: white;
+}
+
+.dark-mode .project-card h3 {
+    color: #38bdf8;
+}
+
+
+/* =============================================
+   Responsive Design
+============================================= */
+
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .project-container {
+        grid-template-columns: 1fr;
+    }
+}
